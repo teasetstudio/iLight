@@ -5,16 +5,6 @@
     const year = document.getElementById('year');
     const topbar = document.querySelector('.topbar');
 
-    const syncContentOffset = () => {
-        if (!topbar) {
-            return;
-        }
-
-        const topValue = Number.parseFloat(window.getComputedStyle(topbar).top) || 0;
-        const nextOffset = Math.ceil(topbar.offsetHeight + topValue + 16);
-        document.documentElement.style.setProperty('--content-offset-top', `${nextOffset}px`);
-    };
-
     if (year) {
         year.textContent = new Date().getFullYear();
     }
@@ -32,12 +22,7 @@
                     topbar.classList.remove('is-scrolled');
                 }
             }
-
-            syncContentOffset();
         });
-
-        window.addEventListener('resize', syncContentOffset);
-        syncContentOffset();
     }
 
     if (headBlock && light) {
